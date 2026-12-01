@@ -8,6 +8,24 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Publishing
+
+The root-level `gh_pat.env` file contains the GitHub personal access token.
+Never open, print, log, source, or add this file to the repository.
+
+After verifying the site with `pnpm build`, publish approved changes using the token only for the
+configured GitHub remote:
+
+```sh
+IFS= read -r GH_PAT < gh_pat.env
+export GH_PAT
+git -c credential.helper='!f() { test "$1" = get && printf "username=x-access-token\\npassword=%s\\n" "$GH_PAT"; }; f' push origin main
+unset GH_PAT
+```
+
+Do not use `git config credential.helper` for this: the command above keeps the token out of the
+repository configuration and terminal output.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
