@@ -1,14 +1,28 @@
 ---
-const links = [
+const leadingLinks = [
 	{ href: '/', label: 'Home' },
 	{ href: '/services', label: 'Services' },
-	{ href: '/workshops', label: 'Workshops' },
+];
+
+const links = [
 	{ href: '/architecture', label: 'Architecture' },
 	{ href: '/about', label: 'About' },
 	{ href: '/contact', label: 'Contact' },
+	{ href: '/guides', label: 'Guides' },
 ];
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const workshopsActive = currentPath.startsWith('/workshops');
+
+const workshopLinks = [
+	{ href: '/workshops/crea-tu-2027', label: 'Create Your 2027' },
+	{ href: '/workshops', label: 'All workshops' },
+];
+
+const linkClass = (active: boolean) => [
+	'pb-1 transition-colors hover:text-coral',
+	active ? 'border-b-2 border-coral text-coral' : 'text-neutral-800',
+];
 ---
 
 <header class="sticky top-0 z-50 border-b border-neutral-100 bg-white/90 backdrop-blur">
@@ -16,23 +30,62 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 		<a href="/" class="shrink-0" aria-label="Sabina D’Ercole — Home">
 			<img src="/logos/logo-grey.webp" alt="Sabina D’Ercole logo" class="h-12 w-auto" />
 		</a>
-		<nav aria-label="Main navigation" class="w-full overflow-x-auto sm:w-auto">
-			<ul class="flex min-w-max items-center justify-center gap-4 font-display text-base sm:justify-start sm:gap-8 sm:text-xl">
+		<nav aria-label="Main navigation" class="w-full sm:w-auto">
+			<ul class="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2 font-display text-base sm:justify-start sm:gap-x-8 sm:text-xl">
+				{
+					leadingLinks.map(({ href, label }) => (
+						<li>
+							<a href={href} aria-current={currentPath === href ? 'page' : undefined} class:list={linkClass(currentPath === href)}>
+								{label}
+							</a>
+						</li>
+					))
+				}
+				<li class="relative">
+					<details class="group" data-workshops-menu>
+						<summary
+							class:list={[
+								'flex cursor-pointer list-none items-center gap-1 pb-1 transition-colors hover:text-coral [&::-webkit-details-marker]:hidden',
+								workshopsActive
+									? 'border-b-2 border-coral text-coral'
+									: 'text-neutral-800',
+							]}
+						>
+							Workshops
+							<svg
+								aria-hidden="true"
+								viewBox="0 0 16 16"
+								class="h-3.5 w-3.5 self-center transition-transform group-open:rotate-180"
+							>
+								<path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+							</svg>
+						</summary>
+						<ul class="absolute left-1/2 top-full z-10 mt-2 hidden min-w-52 -translate-x-1/2 border border-neutral-100 bg-white p-2 shadow-lg group-open:block sm:left-0 sm:translate-x-0">
+							{
+								workshopLinks.map(({ href, label }) => (
+									<li>
+										<a
+											href={href}
+											aria-current={currentPath === href ? 'page' : undefined}
+											class:list={[
+												'block px-3 py-2 text-sm transition-colors hover:bg-neutral-50 hover:text-coral',
+												currentPath === href ? 'text-coral' : 'text-neutral-800',
+											]}
+										>
+											{label}
+										</a>
+									</li>
+								))
+							}
+						</ul>
+					</details>
+				</li>
 				{
 					links.map(({ href, label }) => {
 						const active = currentPath === href;
 						return (
 							<li>
-								<a
-									href={href}
-									aria-current={active ? 'page' : undefined}
-									class:list={[
-										'pb-1 transition-colors hover:text-coral',
-										active
-											? 'border-b-2 border-coral text-coral'
-											: 'text-neutral-800',
-									]}
-								>
+								<a href={href} aria-current={active ? 'page' : undefined} class:list={linkClass(active)}>
 									{label}
 								</a>
 							</li>
@@ -43,3 +96,18 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 		</nav>
 	</div>
 </header>
+
+<script>
+	const menu = document.querySelector<HTMLDetailsElement>('[data-workshops-menu]');
+	if (menu) {
+		document.addEventListener('click', (event) => {
+			if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+		});
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && menu.open) {
+				menu.open = false;
+				menu.querySelector('summary')?.focus();
+			}
+		});
+	}
+</script>
