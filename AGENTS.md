@@ -8,6 +8,9 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+After every code change, start or reuse the local development server and load the updated site in the
+integrated `@Browser`. Verify the changed page is visible before reporting the work as complete.
+
 ## Publishing
 
 The root-level `gh_pat.env` file contains the GitHub personal access token.

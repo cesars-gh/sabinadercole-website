@@ -14,6 +14,8 @@ const es = {
 		architecture: 'Arquitectura',
 		about: 'Sobre mí',
 		contact: 'Contacto',
+		guides: 'Guías',
+		allWorkshops: 'Todos los talleres',
 	},
 	langPicker: {
 		label: 'Idioma',
@@ -241,10 +243,18 @@ const es = {
 		heading: 'Explora los talleres',
 		discover: 'Descubre el taller',
 		crea2027: {
+			name: 'Crea tu 2027',
 			title: 'Crea tu 2027 | Talleres | Sabina D’Ercole',
 			description: 'Taller Crea tu 2027 de Sabina D’Ercole.',
 			open: 'Abrir el taller Crea tu 2027',
 		},
+	},
+	guides: {
+		title: 'Guías | Sabina D’Ercole',
+		description: 'Guías de Feng Shui de Sabina D’Ercole.',
+		eyebrow: 'Guías',
+		heading: 'Guías para un espacio más armonioso',
+		text: 'Muy pronto encontrarás aquí consejos prácticos de Feng Shui.',
 	},
 };
 

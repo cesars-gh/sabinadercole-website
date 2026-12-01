@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getLang, langStaticPaths, useTranslations } from '../../i18n';
+
+export function getStaticPaths() {
+	return langStaticPaths();
+}
+
+const g = useTranslations(getLang(Astro.url)).guides;
+---
+
+<Layout title={g.title} description={g.description}>
+	<section class="mx-auto max-w-5xl px-6 py-20 text-center">
+		<p class="font-display text-xl text-sand italic">{g.eyebrow}</p>
+		<h1 class="mt-3 font-display text-4xl tracking-[0.08em] text-neutral-900 sm:text-5xl">
+			{g.heading}
+		</h1>
+		<p class="mx-auto mt-6 max-w-2xl leading-relaxed text-neutral-600">
+			{g.text}
+		</p>
+	</section>
+</Layout>

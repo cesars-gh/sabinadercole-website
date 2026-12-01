@@ -14,6 +14,8 @@ const en: Dict = {
 		architecture: 'Architecture',
 		about: 'About',
 		contact: 'Contact',
+		guides: 'Guides',
+		allWorkshops: 'All workshops',
 	},
 	langPicker: {
 		label: 'Language',
@@ -240,10 +242,18 @@ const en: Dict = {
 		heading: 'Explore the workshops',
 		discover: 'Discover the workshop',
 		crea2027: {
-			title: 'Crea tu 2027 | Workshops | Sabina D’Ercole',
-			description: 'Workshop Crea tu 2027 by Sabina D’Ercole.',
-			open: 'Open the Crea tu 2027 workshop',
+			name: 'Create Your 2027',
+			title: 'Create Your 2027 | Workshops | Sabina D’Ercole',
+			description: 'Create Your 2027 workshop by Sabina D’Ercole.',
+			open: 'Open the Create Your 2027 workshop',
 		},
+	},
+	guides: {
+		title: 'Guides | Sabina D’Ercole',
+		description: 'Feng Shui guides by Sabina D’Ercole.',
+		eyebrow: 'Guides',
+		heading: 'Guides for a more harmonious space',
+		text: 'Practical Feng Shui guidance is coming soon.',
 	},
 };
 

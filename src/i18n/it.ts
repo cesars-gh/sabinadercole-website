@@ -15,6 +15,8 @@ const it: Dict = {
 		architecture: 'Architettura',
 		about: 'Chi sono',
 		contact: 'Contatti',
+		guides: 'Guide',
+		allWorkshops: 'Tutti i workshop',
 	},
 	langPicker: {
 		label: 'Lingua',
@@ -242,10 +244,18 @@ const it: Dict = {
 		heading: 'Scopri i workshop',
 		discover: 'Scopri il workshop',
 		crea2027: {
-			title: 'Crea tu 2027 | Workshop | Sabina D’Ercole',
-			description: 'Workshop Crea tu 2027 di Sabina D’Ercole.',
-			open: 'Apri il workshop Crea tu 2027',
+			name: 'Crea il tuo 2027',
+			title: 'Crea il tuo 2027 | Workshop | Sabina D’Ercole',
+			description: 'Workshop Crea il tuo 2027 di Sabina D’Ercole.',
+			open: 'Apri il workshop Crea il tuo 2027',
 		},
+	},
+	guides: {
+		title: 'Guide | Sabina D’Ercole',
+		description: 'Guide di Feng Shui di Sabina D’Ercole.',
+		eyebrow: 'Guide',
+		heading: 'Guide per uno spazio più armonioso',
+		text: 'Presto troverai qui consigli pratici di Feng Shui.',
 	},
 };
 
