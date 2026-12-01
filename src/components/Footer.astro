@@ -1,4 +1,9 @@
 ---
+import LanguagePicker from './LanguagePicker.astro';
+import { getLang, useTranslations } from '../i18n';
+
+const t = useTranslations(getLang(Astro.url)).footer;
+
 const socials = [
 	{
 		label: 'Pinterest',
@@ -33,7 +38,7 @@ const year = new Date().getFullYear();
 <footer class="bg-neutral-900 text-neutral-300">
 	<div class="mx-auto grid max-w-6xl gap-10 px-6 py-16 sm:grid-cols-2">
 		<div>
-			<h2 class="font-display text-3xl italic tracking-wide text-white">Follow me</h2>
+			<h2 class="font-display text-3xl italic tracking-wide text-white">{t.follow}</h2>
 			<ul class="mt-5 flex items-center gap-5">
 				{
 					socials.map(({ label, href, icon }) => (
@@ -42,7 +47,7 @@ const year = new Date().getFullYear();
 								href={href}
 								target="_blank"
 								rel="noopener noreferrer"
-								aria-label={`Go to ${label} page`}
+								aria-label={t.goTo(label)}
 								class="text-neutral-400 transition-colors hover:text-sand"
 							>
 								<svg viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
@@ -56,12 +61,17 @@ const year = new Date().getFullYear();
 		</div>
 		<div class="sm:text-right">
 			<p class="leading-relaxed">
-				Notting Hill<br />
-				London, United Kingdom.
+				{t.address[0]}<br />
+				{t.address[1]}
 			</p>
 		</div>
 	</div>
-	<div class="border-t border-neutral-800 py-6 text-center text-sm text-neutral-400">
-		© {year} by Sabina D'Ercole.
+	<div class="border-t border-neutral-800">
+		<div
+			class="mx-auto flex max-w-6xl flex-col items-center gap-4 px-6 py-6 text-sm text-neutral-400 sm:flex-row sm:justify-between"
+		>
+			<p>{t.copyright(year)}</p>
+			<LanguagePicker variant="dark" />
+		</div>
 	</div>
 </footer>

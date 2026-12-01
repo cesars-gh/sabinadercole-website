@@ -1,22 +1,31 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { getLang, langStaticPaths, useTranslations } from '../../../i18n';
 
+export function getStaticPaths() {
+	return langStaticPaths();
+}
+
+const w = useTranslations(getLang(Astro.url)).workshops.crea2027;
+
+// The workshop itself is hosted on Flodesk and is in Spanish for every site language.
 const workshopUrl =
 	'https://view.flodesk.com/emails/694589f2f8cb617c705f0ba4?_gl=1*oh21nv*_gcl_au*ODc2Mjk4Nzk2LjE3OTU5NTEwMzc.*_ga*NDM1OTI3OTgzLjE3OTU5NTEwNDQ.*_ga_SHJDGKPK06*czE3OTYxNTg0NzYkajYwJGwwJGg0MzU1NDI2OTQ.*_fplc*S1JwWlYwb0ptYzZrd0Noa09zdkFzNjJHZGZvNG9YVzhDNDNaVVElMkJpUHdrbzc2TTVnJTJCSzh1c0FpQjNhNVlubW51ZTElMkYlMkJCMmxUeDlCTnNPY0xUZEtQMjVSTmVTMWJlYlFibGh2V2FieDVDN2gzZDAySFcyQVRwVHg2M3p5OXclM0QlM0Q.';
 ---
 
-<Layout title="Crea tu 2027 | Workshops | Sabina D’Ercole" description="Workshop Crea tu 2027 by Sabina D’Ercole.">
+<Layout title={w.title} description={w.description}>
 	<section class="bg-neutral-50 px-4 py-6 sm:px-6 sm:py-10">
 		<div class="mx-auto max-w-5xl overflow-hidden bg-white shadow-sm">
 			<iframe
 				src={workshopUrl}
 				title="Crea tu 2027"
+				lang="es"
 				class="h-[calc(100vh-10rem)] min-h-[720px] w-full border-0"
 				loading="eager"
 				allow="clipboard-write"
 			>
 				<p>
-					<a href={workshopUrl}>Abrir el workshop Crea tu 2027</a>
+					<a href={workshopUrl}>{w.open}</a>
 				</p>
 			</iframe>
 		</div>

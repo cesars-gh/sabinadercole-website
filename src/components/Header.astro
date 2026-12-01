@@ -1,26 +1,38 @@
 ---
-const links = [
-	{ href: '/', label: 'Home' },
-	{ href: '/services', label: 'Services' },
-	{ href: '/workshops', label: 'Workshops' },
-	{ href: '/architecture', label: 'Architecture' },
-	{ href: '/about', label: 'About' },
-	{ href: '/contact', label: 'Contact' },
-];
+import LanguagePicker from './LanguagePicker.astro';
+import { getLang, localizePath, useTranslations } from '../i18n';
 
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+
+const links = [
+	{ href: '/', label: t.nav.home },
+	{ href: '/services', label: t.nav.services },
+	{ href: '/workshops', label: t.nav.workshops },
+	{ href: '/architecture', label: t.nav.architecture },
+	{ href: '/about', label: t.nav.about },
+	{ href: '/contact', label: t.nav.contact },
+].map(({ href, label }) => ({ href: localizePath(href, lang), label }));
+
+const normalize = (path: string) => path.replace(/\/$/, '') || '/';
+const currentPath = normalize(Astro.url.pathname);
 ---
 
 <header class="sticky top-0 z-50 border-b border-neutral-100 bg-white/90 backdrop-blur">
-	<div class="mx-auto flex max-w-6xl flex-col items-center gap-3 px-6 py-3 sm:flex-row sm:justify-between sm:gap-0 sm:py-4">
-		<a href="/" class="shrink-0" aria-label="Sabina D’Ercole — Home">
-			<img src="/logos/logo-grey.webp" alt="Sabina D’Ercole logo" class="h-12 w-auto" />
+	<div
+		class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-3 lg:flex-nowrap lg:py-4"
+	>
+		<a href={localizePath('/', lang)} class="shrink-0" aria-label={t.nav.homeAria}>
+			<img src="/logos/logo-grey.webp" alt={t.nav.logoAlt} class="h-12 w-auto" />
 		</a>
-		<nav aria-label="Main navigation" class="w-full overflow-x-auto sm:w-auto">
-			<ul class="flex min-w-max items-center justify-center gap-4 font-display text-base sm:justify-start sm:gap-8 sm:text-xl">
+		<LanguagePicker class="shrink-0 lg:order-3" />
+		<nav aria-label={t.nav.label} class="w-full overflow-x-auto lg:ml-auto lg:w-auto">
+			<ul
+				class="mx-auto flex w-max items-center gap-4 font-display text-base sm:gap-8 sm:text-xl lg:gap-7"
+			>
 				{
 					links.map(({ href, label }) => {
-						const active = currentPath === href;
+						const active = currentPath === normalize(href);
 						return (
 							<li>
 								<a

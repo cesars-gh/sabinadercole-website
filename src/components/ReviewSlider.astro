@@ -1,37 +1,22 @@
 ---
-const reviews = [
-	{
-		image: '/slideshow-img-1.png',
-		alt: 'Woman smiling while working on a laptop at a desk with a vase of dried flowers',
-		quote:
-			'Now that I know my min gua I feel that I flow in my personal and business life more easily.',
-		author: 'Alejandra Parra',
-		context: 'The energy by my side',
-	},
-	{
-		image: '/slideshow-img-2.png',
-		alt: 'Boho bedroom with a rattan peacock chair, mustard canopy and straw hats on the wall',
-		quote:
-			'We could feel a real difference in our space that was also transmitted to our relationship as a family.',
-		author: 'César Sánchez & Sofía López',
-		context: 'A change in the space and feeling',
-	},
-	{
-		image: '/slideshow-img-3.png',
-		alt: 'Festive dining room with a Christmas tree, pink textured wall and a set wooden table',
-		quote:
-			'It was beautiful to apply feng shui to our Christmas dinner and see how the place felt.',
-		author: 'Alex Green & Elisa Rosas',
-		context: 'An unforgettable Christmas',
-	},
+import { getLang, useTranslations } from '../i18n';
+
+const t = useTranslations(getLang(Astro.url)).reviews;
+
+const slides = [
+	{ image: '/slideshow-img-1.png', author: 'Alejandra Parra' },
+	{ image: '/slideshow-img-2.png', author: 'César Sánchez & Sofía López' },
+	{ image: '/slideshow-img-3.png', author: 'Alex Green & Elisa Rosas' },
 ];
+
+const reviews = t.items.map((item, i) => ({ ...item, ...slides[i] }));
 ---
 
 <section
 	class="bg-neutral-50"
 	data-slider
 	aria-roledescription="carousel"
-	aria-label="Customer reviews"
+	aria-label={t.label}
 >
 	<div class="mx-auto max-w-6xl px-6 py-20">
 		<div class="overflow-hidden">
@@ -41,7 +26,7 @@ const reviews = [
 					<article
 						class="grid w-full shrink-0 items-center gap-10 lg:grid-cols-2"
 						aria-roledescription="slide"
-						aria-label={`Review ${i + 1} of ${reviews.length}`}
+						aria-label={t.slideLabel(i + 1, reviews.length)}
 					>
 						<img src={image} alt={alt} loading="lazy" class="aspect-square w-full max-w-xl object-cover" />
 						<blockquote class="px-2 sm:px-6">
@@ -67,7 +52,7 @@ const reviews = [
 					<button
 						type="button"
 						data-slider-dot
-						aria-label={`Go to review ${i + 1}`}
+						aria-label={t.dotLabel(i + 1)}
 						class="h-4 w-4 rounded-full bg-silver transition-colors hover:bg-sand aria-[current=true]:bg-coral"
 					/>
 				))

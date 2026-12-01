@@ -1,0 +1,154 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ReviewSlider from '../../components/ReviewSlider.astro';
+import { getLang, langStaticPaths, localizePath, useTranslations } from '../../i18n';
+
+export function getStaticPaths() {
+	return langStaticPaths();
+}
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+const h = t.home;
+
+const paths = [
+	{
+		title: h.paths.architecture.title,
+		href: localizePath('/architecture', lang),
+		image: '/path-architecture.webp',
+		alt: h.paths.architecture.alt,
+	},
+	{
+		title: h.paths.personal.title,
+		href: localizePath('/services', lang),
+		image: '/sabina-portrait-1.webp',
+		alt: h.paths.personal.alt,
+	},
+	{
+		title: t.common.workTogether,
+		href: localizePath('/contact', lang),
+		image: '/path-collaboration.webp',
+		alt: h.paths.together.alt,
+	},
+];
+---
+
+<Layout title={h.title}>
+	<!-- Hero -->
+	<section class="relative">
+		<img
+			src="/hero-home.webp"
+			alt={h.heroAlt}
+			class="h-[70vh] min-h-[420px] w-full object-cover"
+		/>
+		<div class="absolute inset-0 flex items-center justify-center">
+			<div class="mx-6 max-w-2xl bg-white/85 px-8 py-10 text-center backdrop-blur-sm sm:px-14">
+				<h1 class="font-display text-4xl tracking-[0.08em] text-neutral-900 sm:text-5xl">
+					{h.heroTitle}
+				</h1>
+				<a
+					href={localizePath('/contact', lang)}
+					class="mt-8 inline-block bg-coral px-8 py-3 text-sm font-medium tracking-[0.2em] text-white uppercase transition-colors hover:bg-tangerine"
+				>
+					{t.common.workTogether}
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Quote -->
+	<section class="bg-neutral-50">
+		<blockquote class="mx-auto max-w-3xl px-6 py-20 text-center">
+			<p class="font-display text-3xl text-neutral-700 italic sm:text-4xl">
+				{h.quote}
+			</p>
+			<cite class="mt-6 block text-sm tracking-[0.25em] text-neutral-500 uppercase not-italic">
+				{h.quoteSource}
+			</cite>
+		</blockquote>
+	</section>
+
+	<!-- Three paths -->
+	<section class="mx-auto max-w-6xl px-6 py-20">
+		<div class="grid gap-12 sm:grid-cols-3">
+			{
+				paths.map(({ title, href, image, alt }) => (
+					<a href={href} class="group text-center">
+						<div class="relative mx-auto aspect-square w-56 overflow-hidden rounded-full transition-transform duration-300 group-hover:scale-105">
+							<img src={image} alt={alt} loading="lazy" class="h-full w-full object-cover" />
+						</div>
+						<h2 class="mt-6 font-display text-2xl tracking-[0.15em] text-neutral-900 uppercase transition-colors group-hover:text-coral">
+							{title}
+						</h2>
+					</a>
+				))
+			}
+		</div>
+	</section>
+
+	<!-- Feng Shui -->
+	<section class="mx-auto max-w-6xl px-6 py-20">
+		<div class="grid items-center gap-12 lg:grid-cols-2">
+			<div>
+				<h2 class="font-display text-5xl text-sand italic">Feng Shui</h2>
+				<p class="mt-6 text-lg text-neutral-600">{h.fengShui.lead}</p>
+				<p class="mt-4 leading-relaxed text-neutral-600">{h.fengShui.text}</p>
+			</div>
+			<img
+				src="/feng-shui-meditation.webp"
+				alt={h.fengShui.alt}
+				loading="lazy"
+				class="aspect-[4/3] w-full object-cover"
+			/>
+		</div>
+	</section>
+
+	<!-- Conscious Architecture -->
+	<section class="bg-neutral-50">
+		<div class="mx-auto max-w-6xl px-6 py-20">
+			<div class="grid items-center gap-12 lg:grid-cols-2">
+				<img
+					src="/courtyard-topdown.webp"
+					alt={h.conscious.alt}
+					loading="lazy"
+					class="order-2 aspect-[3/4] max-h-[480px] w-full object-cover lg:order-1"
+				/>
+				<div class="order-1 lg:order-2">
+					<h2 class="font-display text-5xl text-sand italic">{h.conscious.title}</h2>
+					{
+						h.conscious.paragraphs.map((text, i) => (
+							<p class:list={[i === 0 ? 'mt-6' : 'mt-4', 'leading-relaxed text-neutral-600']}>
+								{text}
+							</p>
+						))
+					}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Bio Architecture -->
+	<section class="mx-auto max-w-6xl px-6 py-20">
+		<div class="grid items-center gap-12 lg:grid-cols-2">
+			<div>
+				<h2 class="font-display text-5xl text-sand italic">{h.bio.title}</h2>
+				{
+					h.bio.paragraphs.map((text, i) => (
+						<p class:list={[i === 0 ? 'mt-6' : 'mt-4', 'leading-relaxed text-neutral-600']}>
+							{text}
+						</p>
+					))
+				}
+			</div>
+			<img
+				src="/bio-architecture.webp"
+				alt={h.bio.alt}
+				loading="lazy"
+				class="aspect-[4/3] w-full object-cover"
+			/>
+		</div>
+	</section>
+
+	<!-- Customer reviews slider -->
+	<ReviewSlider />
+</Layout>

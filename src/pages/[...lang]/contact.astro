@@ -1,38 +1,48 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '../../layouts/Layout.astro';
+import { getLang, langStaticPaths, localizePath, useTranslations } from '../../i18n';
+
+export function getStaticPaths() {
+	return langStaticPaths();
+}
+
+const lang = getLang(Astro.url);
+const c = useTranslations(lang).contact;
 
 const inputClasses =
 	'w-full border-b border-silver bg-transparent py-3 text-neutral-800 placeholder-neutral-400 outline-none transition-colors focus:border-coral';
 ---
 
-<Layout title="Contact | Sabina Dercole">
+<Layout title={c.title}>
 	<section class="mx-auto max-w-2xl px-6 py-24">
 		<h1 class="text-center font-display text-4xl tracking-[0.1em] text-neutral-900 sm:text-5xl">
-			I would love to hear from you
+			{c.heading}
 		</h1>
 
 		<form
 			name="contact"
 			class="mt-16 space-y-8"
 			method="post"
-			action="/contact/success"
+			action={localizePath('/contact/success', lang)}
 			data-netlify="true"
 			netlify-honeypot="bot-field"
 		>
 			<p class="hidden">
-				<label>Don't fill this out if you're human: <input name="bot-field" /></label>
+				<label>{c.honeypot} <input name="bot-field" /></label>
 			</p>
+			<!-- Lets Sabina know which language the visitor was browsing in -->
+			<input type="hidden" name="language" value={lang} />
 			<div class="grid gap-8 sm:grid-cols-2">
 				<div>
 					<label for="name" class="mb-1 block text-sm tracking-[0.15em] text-neutral-500 uppercase">
-						Name <span class="text-coral">*</span>
+						{c.name} <span class="text-coral">*</span>
 					</label>
 					<input
 						id="name"
 						name="name"
 						type="text"
 						required
-						placeholder="Your name"
+						placeholder={c.namePlaceholder}
 						class={inputClasses}
 					/>
 				</div>
@@ -41,27 +51,27 @@ const inputClasses =
 						for="last-name"
 						class="mb-1 block text-sm tracking-[0.15em] text-neutral-500 uppercase"
 					>
-						Last name
+						{c.lastName}
 					</label>
 					<input
 						id="last-name"
 						name="last-name"
 						type="text"
-						placeholder="Your last name"
+						placeholder={c.lastNamePlaceholder}
 						class={inputClasses}
 					/>
 				</div>
 			</div>
 			<div>
 				<label for="email" class="mb-1 block text-sm tracking-[0.15em] text-neutral-500 uppercase">
-					Your email <span class="text-coral">*</span>
+					{c.email} <span class="text-coral">*</span>
 				</label>
 				<input
 					id="email"
 					name="email"
 					type="email"
 					required
-					placeholder="Your email address"
+					placeholder={c.emailPlaceholder}
 					class={inputClasses}
 				/>
 			</div>
@@ -70,14 +80,14 @@ const inputClasses =
 					for="message"
 					class="mb-1 block text-sm tracking-[0.15em] text-neutral-500 uppercase"
 				>
-					Message <span class="text-coral">*</span>
+					{c.message} <span class="text-coral">*</span>
 				</label>
 				<textarea
 					id="message"
 					name="message"
 					required
 					rows="5"
-					placeholder="Enter your message"
+					placeholder={c.messagePlaceholder}
 					class={inputClasses}></textarea>
 			</div>
 			<div class="text-center">
@@ -85,7 +95,7 @@ const inputClasses =
 					type="submit"
 					class="bg-coral px-12 py-3 text-sm font-medium tracking-[0.2em] text-white uppercase transition-colors hover:bg-tangerine"
 				>
-					Submit
+					{c.submit}
 				</button>
 			</div>
 		</form>
