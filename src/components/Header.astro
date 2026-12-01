@@ -2,6 +2,7 @@
 const links = [
 	{ href: '/', label: 'Home' },
 	{ href: '/services', label: 'Services' },
+	{ href: '/workshops', label: 'Workshops' },
 	{ href: '/architecture', label: 'Architecture' },
 	{ href: '/about', label: 'About' },
 	{ href: '/contact', label: 'Contact' },
@@ -11,12 +12,12 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header class="sticky top-0 z-50 border-b border-neutral-100 bg-white/90 backdrop-blur">
-	<div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+	<div class="mx-auto flex max-w-6xl flex-col items-center gap-3 px-6 py-3 sm:flex-row sm:justify-between sm:gap-0 sm:py-4">
 		<a href="/" class="shrink-0" aria-label="Sabina D’Ercole — Home">
 			<img src="/logos/logo-grey.webp" alt="Sabina D’Ercole logo" class="h-12 w-auto" />
 		</a>
-		<nav aria-label="Main navigation">
-			<ul class="flex items-center gap-5 font-display text-lg sm:gap-8 sm:text-xl">
+		<nav aria-label="Main navigation" class="w-full overflow-x-auto sm:w-auto">
+			<ul class="flex min-w-max items-center justify-center gap-4 font-display text-base sm:justify-start sm:gap-8 sm:text-xl">
 				{
 					links.map(({ href, label }) => {
 						const active = currentPath === href;
